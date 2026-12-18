@@ -2,7 +2,7 @@
 
 # PrintMix
 
-**A teacher-focused desktop productivity suite: Writer for documents, Sheets for spreadsheets, and Slides for presentations — with classroom-first tools for creating, mixing, and printing learning materials.**
+**An installable teacher productivity suite: Writer for documents, Sheets for spreadsheets, and Slides for presentations — with classroom-first tools for creating, mixing, and printing learning materials.**
 
 PrintMix is being built from this repository's existing Casual Slides foundation. The first launch screen now lets teachers choose an application. Slides is currently available; Writer and Sheets are being integrated from compatible editor foundations.
 
@@ -191,7 +191,7 @@ The Univer fork lives in a separate repo: [`CasualOffice/univer-revamp`](https:/
 - **No 100% PowerPoint feature parity** — "clearly familiar to Office users" is the bar, not pixel-perfect.
 - **No persistence / accounts** in v0.0.x — anonymous sessions by room URL. JWT lands in v0.1.
 - **No AI / LLM features** — the Univer command bus is extensible; wire your own model in later.
-- **No mobile** in v0.0.x — desktop browsers only. Mobile viewer back-ports in v0.1, same approach as sheet.
+- **Full mobile editing is still in progress.** The PWA can be installed on phones, but touch-optimized editing across all workspaces is not yet guaranteed.
 - **No Univer Pro** — everything is built on OSS. Missing features are built here or deferred.
 
 ---
