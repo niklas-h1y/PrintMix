@@ -21,6 +21,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { Univer, IShapeProperties, ITextRun, IDocumentData } from '@univerjs/core';
 import { BorderStyleTypes, ICommandService, IUndoRedoService, IUniverInstanceService, UniverInstanceType } from '@univerjs/core';
+import { PageElementType } from '@univerjs/slides';
 import type { SlideDataModel } from '@univerjs/slides';
 import { useTranslation } from '../i18n';
 import { clearFormatting, dispatchSlideCommand } from '../univer/commands';
@@ -123,6 +124,49 @@ function insertShapeOfType(shapeType: string): void {
   } catch {
     /* silent — Univer not ready */
   }
+}
+
+
+function insertTestText(text: string, options: { width?: number; height?: number; fontSize?: number } = {}): void {
+  const w = window as unknown as { univer?: Univer };
+  const univer = w.univer;
+  if (!univer) return;
+  try {
+    const model = univer.__getInjector().get(IUniverInstanceService)
+      .getCurrentUnitOfType<SlideDataModel>(UniverInstanceType.UNIVER_SLIDE);
+    const page = model?.getActivePage();
+    if (!model || !page) return;
+    const elements = Object.values(page.pageElements ?? {});
+    const nextZ = elements.reduce((max, element) => Math.max(max, element?.zIndex ?? 0), 0) + 1;
+    const element = {
+      id: `printmix-test-${Date.now().toString(36)}`,
+      zIndex: nextZ,
+      left: 90,
+      top: 130 + (elements.length % 5) * 24,
+      width: options.width ?? 760,
+      height: options.height ?? 150,
+      title: 'PrintMix test tool',
+      description: 'Editable test or worksheet content',
+      type: PageElementType.TEXT,
+      richText: { text, fs: options.fontSize ?? 24, cl: { rgb: 'rgb(31, 41, 55)' } },
+    };
+    void dispatchSlideCommand('slide.mutation.insert-element', {
+      unitId: model.getUnitId(),
+      pageId: page.id,
+      element: element as never,
+    });
+  } catch {
+    /* editor not ready */
+  }
+}
+
+function insertMixValues(): void {
+  const questions = Array.from({ length: 5 }, () => {
+    const a = Math.floor(Math.random() * 20) + 1;
+    const b = Math.floor(Math.random() * 20) + 1;
+    return `${a} + ${b} = __________`;
+  });
+  insertTestText(`MixValues · Random practice\\n${questions.join('\\n')}`, { height: 230, fontSize: 22 });
 }
 
 // ============================================================ undo/redo ===
@@ -422,21 +466,23 @@ export function Toolbar() {
   // text formatting flat + always visible.
   const [insertAnchor, setInsertAnchor] = useState<DOMRect | null>(null);
   const [slideAnchor, setSlideAnchor] = useState<DOMRect | null>(null);
+  const [testToolsAnchor, setTestToolsAnchor] = useState<DOMRect | null>(null);
 
   // Dismiss the Insert / Slide category popovers on outside click. They are
   // rendered inside the toolbar root, so a click outside rootRef closes them.
   const rootForDismiss = rootRef;
   useEffect(() => {
-    if (!insertAnchor && !slideAnchor) return;
+    if (!insertAnchor && !slideAnchor && !testToolsAnchor) return;
     const handler = (e: MouseEvent) => {
       if (!rootForDismiss.current?.contains(e.target as Node)) {
         setInsertAnchor(null);
         setSlideAnchor(null);
+        setTestToolsAnchor(null);
       }
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
-  }, [insertAnchor, slideAnchor, rootForDismiss]);
+  }, [insertAnchor, slideAnchor, testToolsAnchor, rootForDismiss]);
 
   // Helper for "icon toggle" buttons. If a text doc is being edited,
   // the doc.command.* path runs against the editor (run-level granularity).
@@ -594,6 +640,21 @@ export function Toolbar() {
     >
       <Icon name="add_to_photos" size={18} />
       <span className="cs-toolbar2__btn-label">{t('toolbar:group.slide')}</span>
+      <Icon name="expand_more" size={14} className="cs-toolbar2__caret" />
+    </button>
+  );
+
+
+  const groupTestTools = (
+    <button type="button" className="cs-toolbar2__btn cs-toolbar2__btn--labeled"
+      title="Test Tools" aria-label="Test Tools" aria-haspopup="menu"
+      aria-expanded={!!testToolsAnchor}
+      onClick={(e) => {
+        setInsertAnchor(null); setSlideAnchor(null);
+        setTestToolsAnchor(testToolsAnchor ? null : e.currentTarget.getBoundingClientRect());
+      }}>
+      <Icon name="check_box" size={18} />
+      <span className="cs-toolbar2__btn-label">Test Tools</span>
       <Icon name="expand_more" size={14} className="cs-toolbar2__caret" />
     </button>
   );
@@ -813,6 +874,7 @@ export function Toolbar() {
         <span className="cs-toolbar__sep" aria-hidden="true" />
         {groupInsert}
         {groupSlide}
+        {groupTestTools}
         {/* Audit S2 — inline Theme / Background / Layout, promoted out
             of the Slide ▾ dropdown so they're discoverable at a glance. */}
         <span className="cs-toolbar__sep" aria-hidden="true" />
@@ -942,6 +1004,39 @@ export function Toolbar() {
           <button type="button" role="menuitem" className="cs-toolbar2__popover-item"
             onClick={() => { const r = slideAnchor; setSlideAnchor(null); setBgAnchor(r); }}>
             <Icon name="format_color_fill" size={16} /><span>{t('toolbar:background')}</span>
+          </button>
+        </div>
+      )}
+
+
+      {testToolsAnchor && (
+        <div className="cs-toolbar2__popover cs-toolbar2__popover--insert"
+          style={{ top: testToolsAnchor.bottom + 6, left: testToolsAnchor.left }}
+          role="menu" aria-label="PrintMix Test Tools" onMouseDown={(e) => e.stopPropagation()}>
+          <div className="cs-toolbar2__popover-label">Insert ready-made test elements</div>
+          <button type="button" role="menuitem" className="cs-toolbar2__popover-item"
+            onClick={() => { setTestToolsAnchor(null); insertTestText('☐  Option A\\n☐  Option B\\n☐  Option C\\n☐  Option D', { height: 190, fontSize: 26 }); }}>
+            <Icon name="check_box" size={16} /><span>Multiple-choice checkboxes</span>
+          </button>
+          <button type="button" role="menuitem" className="cs-toolbar2__popover-item"
+            onClick={() => { setTestToolsAnchor(null); insertTestText('Name: ____________________\\nClass: ____________________\\nDate: ____________________', { height: 120, fontSize: 20 }); }}>
+            <Icon name="badge" size={16} /><span>Student labels</span>
+          </button>
+          <button type="button" role="menuitem" className="cs-toolbar2__popover-item"
+            onClick={() => { setTestToolsAnchor(null); insertTestText('Answer: __________________________________________\\n\\n__________________________________________________', { height: 120, fontSize: 20 }); }}>
+            <Icon name="edit_note" size={16} /><span>Answer lines</span>
+          </button>
+          <button type="button" role="menuitem" className="cs-toolbar2__popover-item"
+            onClick={() => { setTestToolsAnchor(null); insertTestText('1.  __________________________________\\n2.  __________________________________\\n3.  __________________________________\\n4.  __________________________________', { height: 190, fontSize: 21 }); }}>
+            <Icon name="format_list_numbered" size={16} /><span>Numbered list</span>
+          </button>
+          <button type="button" role="menuitem" className="cs-toolbar2__popover-item"
+            onClick={() => { setTestToolsAnchor(null); insertMixValues(); }}>
+            <Icon name="shuffle" size={16} /><span>MixValues · random exercises</span>
+          </button>
+          <button type="button" role="menuitem" className="cs-toolbar2__popover-item"
+            onClick={() => { setTestToolsAnchor(null); insertTestText('Points: ______ / ______', { width: 360, height: 60, fontSize: 22 }); }}>
+            <Icon name="star" size={16} /><span>Points field</span>
           </button>
         </div>
       )}
