@@ -2,9 +2,9 @@
 
 # PrintMix
 
-**An installable teacher productivity suite: Writer for documents, Sheets for spreadsheets, and Slides for presentations — with classroom-first tools for creating, mixing, and printing learning materials.**
+**One browser-based test and worksheet creation studio, built on a PowerPoint-style editor with teacher tools and PrintMix Values.**
 
-PrintMix is being built from this repository's existing Casual Slides foundation. The first launch screen now lets teachers choose an application. Slides is currently available; Writer and Sheets are being integrated from compatible editor foundations.
+PrintMix turns the existing slide editor into a classroom authoring tool. Teachers can build tests, quizzes, worksheets and presentations in one place, with quick-insert checkboxes, student labels, answer lines, lists, points and randomized practice values. Editable tables and a dedicated formula/value system are planned as the next stages. The installable PWA is the primary way to use PrintMix.
 
 Project documents:
 - [Product and implementation plan](./plan.md)
