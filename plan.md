@@ -193,6 +193,22 @@ Before implementation:
 
 **Architecture decision gate:** choose editor engines based on each workspace's actual needs. Reuse the current slide engine for Slides if it is sound. Do not force Writer pagination or spreadsheet grid/formula behavior into slide primitives. Prefer well-supported specialized engines connected through a shared PrintMix shell and file model.
 
+## 8A. Findings from the editor integration audit
+
+See [docs/INTEGRATION_AUDIT.md](./docs/INTEGRATION_AUDIT.md) for the repository-level findings and proposed integration boundaries.
+
+The current audit confirms that:
+- The existing PrintMix Slides editor is reusable and already has PPTX import/export, IndexedDB recents, autosave/recovery, and presentation controls.
+- CasualOffice Docs has an embeddable React SDK for paginated DOCX editing, document import/export, and host-controlled save events.
+- CasualOffice Sheets has an embeddable React SDK for workbook snapshots, XLSX import/export, and host-controlled save events.
+- The Docs and Sheets foundations support React 18, compatible with the current Slides app's React major version.
+- Slides uses a Univer 0.24 fork while Sheets currently expects Univer 0.25. These runtimes must remain isolated unless a deliberate, regression-tested version migration is completed.
+- The initial architecture should use a PrintMix-owned parent shell and separately built workspace runtimes, with a typed/versioned host bridge. An iframe boundary is the leading option, pending a technical spike.
+- Native editor chrome should remain available initially; only remove or replace it when PrintMix provides equivalent functionality.
+- Preserve upstream license and NOTICE files, including the MIT attribution for the DOCX editor subtree.
+
+**Updated phase order:** prove the baseline and runtime-isolation spike first, then implement the PrintMix application picker and integrate one editor at a time. This replaces any assumption that all editor code can be merged directly into the current Vite workspace.
+
 ## 9. Implementation phases
 
 ### Phase 0 — Baseline and architecture
