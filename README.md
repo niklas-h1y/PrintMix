@@ -1,8 +1,17 @@
 <div align="center">
 
-# Casual Slides
+# PrintMix
 
-**Open-source self-hosted web slides editor with `.pptx` round-trip — an alternative to Google Slides, PowerPoint Online, and PPTist (deeper fidelity than the latter; closer to native Office UX than the former two).**
+**A teacher-focused desktop productivity suite: Writer for documents, Sheets for spreadsheets, and Slides for presentations — with classroom-first tools for creating, mixing, and printing learning materials.**
+
+PrintMix is being built from this repository's existing Casual Slides foundation. The first launch screen now lets teachers choose an application. Slides is currently available; Writer and Sheets are being integrated from compatible editor foundations.
+
+Project documents:
+- [Product and implementation plan](./plan.md)
+- [Detailed design specification](./design.md)
+- [Editor integration audit](./docs/INTEGRATION_AUDIT.md)
+
+The existing Slides implementation and its technical documentation remain below as the reference for the current presentation workspace.
 
 [![Deploy](https://github.com/CasualOffice/slides/actions/workflows/deploy-pages.yml/badge.svg?branch=main)](https://github.com/CasualOffice/slides/actions/workflows/deploy-pages.yml)
 [![Fidelity](https://img.shields.io/badge/pptx%20fidelity-93%2F99%20%E2%9C%93-brightgreen)](./docs/FIDELITY_TRACKER.md)
