@@ -46,3 +46,14 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <ElementContextMenu />
   </ErrorBoundary>,
 );
+
+// Register the lightweight PrintMix PWA service worker in production.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js', {
+      scope: import.meta.env.BASE_URL,
+    }).catch((error: unknown) => {
+      console.warn('PrintMix offline support could not be enabled.', error);
+    });
+  }, { once: true });
+}
