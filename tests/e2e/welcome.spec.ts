@@ -1,10 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('welcome page starts a presentation and exposes open and empty recents', async ({ page }) => {
+test('application picker routes into Slides and preserves presentation actions', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'New presentation' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What would you like to create?' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /PrintMix Writer/ })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /PrintMix Sheets/ })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /PrintMix Slides/ })).toBeEnabled();
+
+  await page.getByRole('button', { name: /PrintMix Slides/ }).click();
+  await expect(page.getByRole('heading', { name: 'PrintMix Slides' })).toBeVisible();
 
   const chooserPromise = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: 'Open presentation' }).click();
