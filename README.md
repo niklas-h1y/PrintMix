@@ -10,6 +10,7 @@ Project documents:
 - [Product and implementation plan](./plan.md)
 - [Detailed design specification](./design.md)
 - [Editor integration audit](./docs/INTEGRATION_AUDIT.md)
+- [Install PrintMix on a phone (PWA)](./docs/PWA.md)
 
 The existing Slides implementation and its technical documentation remain below as the reference for the current presentation workspace.
 
@@ -19,7 +20,7 @@ The existing Slides implementation and its technical documentation remain below 
 [![Version](https://img.shields.io/badge/version-v0.1.0-brightgreen)](./CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](./LICENSE)
 
-[**Live Demo →**](https://slide.schnsrw.live/) &nbsp;·&nbsp; [Architecture →](./docs/ARCHITECTURE.md) &nbsp;·&nbsp; [Fidelity tracker →](./docs/FIDELITY_TRACKER.md) &nbsp;·&nbsp; [Univer Slides gaps →](./docs/UNIVER_SLIDES_GAPS.md) &nbsp;·&nbsp; [Product page →](https://schnsrw.live/casual-slides/)
+[**Open PrintMix →**](https://niklas-h1y.github.io/PrintMix/) &nbsp;·&nbsp; [Architecture →](./docs/ARCHITECTURE.md) &nbsp;·&nbsp; [Fidelity tracker →](./docs/FIDELITY_TRACKER.md) &nbsp;·&nbsp; [Univer Slides gaps →](./docs/UNIVER_SLIDES_GAPS.md) &nbsp;·&nbsp; [Product page →](https://schnsrw.live/casual-slides/)
 
 </div>
 
