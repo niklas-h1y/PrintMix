@@ -47,39 +47,10 @@ jobs:
 
       - name: Build web
         env:
-          # Canonical URL is the apex of the subdomain — slide.schnsrw.live/
-          # — so assets are root-relative. A small /slides/ redirect (added
-          # below) keeps the GitHub-provided URL working
-          # (casualoffice.github.io/slides/ → 301 → slide.schnsrw.live/slides/
-          # → redirect → /).
-          PAGES_BASE: /
+          # Publish under the repository path on GitHub Pages. Vite rewrites
+          # asset, manifest, and service-worker URLs using this base path.
+          PAGES_BASE: /PrintMix/
         run: pnpm --filter @point/web build
-
-      - name: Assemble Pages artifact
-        # CNAME tells GitHub Pages which host to serve; without it in every
-        # deploy, the custom-domain config in the Pages UI gets dropped.
-        # The /slides/index.html redirect makes the casualoffice.github.io URL
-        # land on the app instead of 404.
-        run: |
-          set -euo pipefail
-          mkdir -p public/slides
-          cp -R apps/web/dist/. public/
-          echo "slide.schnsrw.live" > public/CNAME
-          cat > public/slides/index.html <<'HTML'
-          <!doctype html>
-          <html lang="en">
-            <head>
-              <meta charset="utf-8" />
-              <title>Casual Slides</title>
-              <meta http-equiv="refresh" content="0; url=/" />
-              <link rel="canonical" href="https://slide.schnsrw.live/" />
-              <script>location.replace('/');</script>
-            </head>
-            <body>
-              <p>Redirecting to <a href="/">slide.schnsrw.live</a>…</p>
-            </body>
-          </html>
-          HTML
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
