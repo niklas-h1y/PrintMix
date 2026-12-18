@@ -145,9 +145,9 @@ button:disabled { cursor: not-allowed; }
 }
 
 .cs-welcome__content {
-  width: min(900px, 100%);
+  width: min(980px, 100%);
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .cs-welcome__brand,
@@ -158,12 +158,83 @@ button:disabled { cursor: not-allowed; }
 }
 
 .cs-welcome__brand {
-  color: var(--cs-text-mute);
+  color: var(--cs-accent);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
-.cs-welcome h1 { font-size: 28px; }
+.cs-welcome h1 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.035em; }
+
+.cs-welcome__intro {
+  max-width: 620px;
+  margin: 0;
+  color: var(--cs-text-mute);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.cs-welcome__apps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.cs-welcome__app-card {
+  min-height: 228px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px;
+  color: var(--cs-text);
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  font: inherit;
+  text-align: left;
+}
+
+.cs-welcome__app-card--active { cursor: pointer; transition: border-color 120ms ease, transform 120ms ease, box-shadow 120ms ease; }
+.cs-welcome__app-card--active:hover { border-color: var(--cs-accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgb(15 23 42 / 7%); }
+.cs-welcome__app-card:focus-visible { outline: 2px solid var(--cs-focus); outline-offset: 3px; }
+.cs-welcome__app-card:disabled { opacity: 0.68; cursor: not-allowed; }
+.cs-welcome__app-card strong { font-size: 16px; }
+.cs-welcome__app-card > span:not(.cs-welcome__app-icon) { color: var(--cs-text-mute); font-size: 13px; line-height: 1.5; }
+.cs-welcome__app-card small { margin-top: auto; color: var(--cs-text-mute); font-size: 12px; font-weight: 600; }
+.cs-welcome__app-card--active small { color: var(--cs-accent); }
+
+.cs-welcome__app-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 21px;
+  font-weight: 750;
+}
+.cs-welcome__app-icon--writer { color: #3158b8; background: #eaf0ff; }
+.cs-welcome__app-icon--sheets { color: #18764e; background: #e5f5ec; }
+.cs-welcome__app-icon--slides { color: #a64c18; background: #fff0e4; }
+
+.cs-welcome__note {
+  margin: 4px 0 0;
+  color: var(--cs-text-mute);
+  font-size: 12px;
+}
+
+.cs-welcome__back {
+  justify-self: start;
+  padding: 4px 0;
+  color: var(--cs-text-mute);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cs-welcome__back:hover { color: var(--cs-text); }
 
 .cs-welcome__actions {
   display: grid;
@@ -201,7 +272,9 @@ button:disabled { cursor: not-allowed; }
 
 .cs-welcome__feedback--error { color: var(--cs-error); }
 
-@media (max-width: 680px) {
+@media (max-width: 760px) {
+  .cs-welcome__apps { grid-template-columns: 1fr; }
+  .cs-welcome__app-card { min-height: 170px; }
   .cs-welcome__actions { grid-template-columns: 1fr; }
 }
 
